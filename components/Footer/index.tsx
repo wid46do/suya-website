@@ -100,8 +100,8 @@ const Footer = ({ lang }: Props) => {
               ))}
             </div>
           </div>
-          <div className="flex flex-col gap-7">
-            {/* <p className="text-[#E3C692] uppercase">Quick Links</p> */}
+          {/* <div className="flex flex-col gap-7">
+            <p className="text-[#E3C692] uppercase">Quick Links</p>
             <p className="text-[#E3C692] uppercase"></p>
             <div className="flex flex-col">
               {menus.map((menu, index) => {
@@ -117,7 +117,7 @@ const Footer = ({ lang }: Props) => {
                 );
               })}
             </div>
-          </div>
+          </div> */}
         </div>
       </Responsive>
     </>

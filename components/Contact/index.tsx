@@ -23,9 +23,14 @@ const Contact = () => {
               Contact us today.
             </span>
           </p>
-          <button className="w-fit cursor-pointer border-4 border-[#E3C692] px-6 py-2 text-[#E3C692]">
+          <a
+            href="https://wa.me/6282121121337"
+            target="_blank"
+            rel="noreferrer"
+            className="w-fit cursor-pointer border-4 border-[#E3C692] px-6 py-2 text-[#E3C692]"
+          >
             Let’s Connect
-          </button>
+          </a>
         </div>
       </div>
     </Responsive>
