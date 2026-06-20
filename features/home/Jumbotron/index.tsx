@@ -1,14 +1,16 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "motion/react"; // Gunakan framer-motion jika motion/react ada kendala
-import Image from "next/image";
-import { useRef } from "react";
 import Hero from "../Hero";
 import Title from "../Title";
 import About from "../About";
 import Services from "../Services";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
 
 const Jumbotron = () => {
+  const pathName = usePathname();
+  const locale = pathName?.split("/")[1] || "en";
+
   return (
     <>
       <Hero />
@@ -36,9 +38,11 @@ const Jumbotron = () => {
             ensure every piece is crafted with meticulous attention to detail
             and quality.
           </p>
-          <button className="cursor-pointer border-[#E3C692] border-4 text-[#E3C692] py-2 px-6">
-            Learn More
-          </button>
+          <Link href={`/${locale}/about`}>
+            <button className="cursor-pointer border-[#E3C692] border-4 text-[#E3C692] py-2 px-6">
+              Learn More
+            </button>
+          </Link>
         </div>
       </div>
 

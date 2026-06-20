@@ -1,8 +1,13 @@
 "use client";
 import Image from "next/image";
 import ServicesImage from "@images/bg-services.png";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
 
 const Services = () => {
+  const pathName = usePathname();
+  const locale = pathName?.split("/")[1] || "en";
+
   return (
     <>
       <div className="w-full bg-white md:hidden">
@@ -27,9 +32,11 @@ const Services = () => {
             craft solutions that balance beauty, durability, and functionality
             for every space.
           </p>
-          <button className="w-fit cursor-pointer self-center border-4 border-[#E3C692] px-6 py-2 text-[#E3C692]">
-            Explore Our Services
-          </button>
+          <Link href={`/${locale}/service`}>
+            <button className="w-fit cursor-pointer self-center border-4 border-[#E3C692] px-6 py-2 text-[#E3C692]">
+              Explore Our Services
+            </button>
+          </Link>
         </div>
       </div>
 
@@ -47,9 +54,11 @@ const Services = () => {
             craft solutions that balance beauty, durability, and functionality
             for every space.
           </p>
-          <button className="w-fit cursor-pointer border-4 border-[#E3C692] px-6 py-2 text-[#E3C692]">
-            Explore Our Services
-          </button>
+          <Link href={`/${locale}/service`}>
+            <button className="w-fit cursor-pointer border-4 border-[#E3C692] px-6 py-2 text-[#E3C692]">
+              Explore Our Services
+            </button>
+          </Link>
         </div>
       </div>
     </>
