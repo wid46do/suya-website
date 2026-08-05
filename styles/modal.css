@@ -1,0 +1,73 @@
+.modal {
+  position: fixed;
+  display: flex;
+  inset: 0;
+  z-index: 100;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.5);
+  overflow: auto;
+  min-width: 320px; /* Sesuai dengan default min-w di Tailwind */
+}
+
+.modal > * {
+  max-width: 95%;
+  background-color: white;
+  height: fit-content;
+  width: fit-content;
+  border-radius: 16px; /* rounded-2xl */
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.1),
+    0 1px 3px rgba(0, 0, 0, 0.06); /* shadow default */
+  padding: 24px; /* p-6 */
+  margin-top: 64px; /* my-16 */
+  margin-bottom: 64px; /* my-16 */
+
+  transition: all 0.15s ease;
+  animation: fade 0.3s;
+}
+
+.modal-center {
+  align-items: center;
+  max-height: 100vh;
+}
+
+.modal-center > * {
+  margin: 0;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.progress-bar {
+  position: fixed;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  top: 0;
+  width: 70vw;
+  height: 6px; /* 1.5rem (h-1.5) */
+  background-color: white;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  animation: loading 2s ease-in-out infinite alternate;
+  transform: translateZ(0);
+}
+
+@keyframes loading {
+  from {
+    left: -70vw;
+  }
+
+  to {
+    left: 100%;
+  }
+}

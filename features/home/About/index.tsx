@@ -44,7 +44,7 @@ const About = () => {
                 <p className="w-full max-w-3xl text-2xl font-bold uppercase wrap-break-word md:text-[30px]">
                   {text.title}
                 </p>
-                <p className="w-full max-w-4xl text-3xl font-extralight uppercase leading-tight break-words md:text-[40px]">
+                <p className="w-full max-w-4xl text-3xl font-extralight uppercase leading-tight wrap-break-word md:text-[40px]">
                   {text.description}
                 </p>
                 <p className="max-w-3xl text-sm leading-6 text-white md:text-base">

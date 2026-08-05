@@ -1,5 +1,6 @@
 import Responsive from "@components/Responsive";
 import Wrapper from "@components/Wrapper";
+import PhotoPreview from "@features/portfolio/PhotoPreview";
 import Sections from "@features/portfolio/Sections";
 import useDictionary from "@functions/dictionary";
 
@@ -24,6 +25,7 @@ const Portfolio: React.FC<PortfolioPage> = async ({ params, searchParams }) => {
         </div>
       </Responsive>
       <Sections targetPortfolioId={targetPortfolioId} />
+      <PhotoPreview />
     </Wrapper>
   );
 };

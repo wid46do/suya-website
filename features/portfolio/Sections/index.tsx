@@ -2,6 +2,7 @@
 
 import Responsive from "@components/Responsive";
 import { useEffect } from "react";
+import useModal from "../../../hooks/useModal";
 
 const Portos = [
   {
@@ -48,7 +49,8 @@ const Portos = [
   {
     title: "Office",
     verticalImg: null,
-    horizontalImg: "/images/Office/7.png",
+    horizontalImg: null,
+    video: "https://www.youtube.com/embed/NdLhlDW-avQ?si=LTJH1NsbTOjxckW-",
     photo: [
       "/images/Office/1.jpg",
       "/images/Office/2.jpg",
@@ -73,6 +75,8 @@ const Portos = [
     title: "T House",
     verticalImg: null,
     horizontalImg: null,
+    video:
+      "https://www.youtube.com/embed/9gkHNjvrUwY?si=4aSXpDAVQoetd4Us&amp;controls=0",
     photo: [
       "/images/T_House/1.jpg",
       "/images/T_House/2.jpg",
@@ -106,7 +110,8 @@ const Portos = [
   {
     title: "W House",
     verticalImg: null,
-    horizontalImg: "/images/W_House/1.png",
+    horizontalImg: null,
+    video: "https://www.youtube.com/embed/GKkR1JMVa94?si=mvB_tCdxxAfrCEP-",
     photo: [
       "/images/W_House/2.png",
       "/images/W_House/3.png",
@@ -140,6 +145,7 @@ interface Props {
 }
 
 const Sections: React.FC<Props> = ({ targetPortfolioId }) => {
+  const { setData } = useModal("portfolio-modal");
   useEffect(() => {
     if (!targetPortfolioId) return;
 
@@ -168,7 +174,10 @@ const Sections: React.FC<Props> = ({ targetPortfolioId }) => {
             </h1>
             <div className="flex w-full flex-col gap-5 md:flex-row">
               {porto.verticalImg && (
-                <div className="w-full md:w-1/3">
+                <div
+                  className="w-full md:w-1/3 cursor-pointer"
+                  onClick={() => setData({ portfolio: porto.verticalImg })}
+                >
                   <img
                     src={porto.verticalImg}
                     alt="portfolio"
@@ -177,11 +186,23 @@ const Sections: React.FC<Props> = ({ targetPortfolioId }) => {
                 </div>
               )}
               <div className="flex flex-1 flex-col gap-5">
+                {porto.video && (
+                  <iframe
+                    src={porto.video}
+                    title="YouTube video player"
+                    className="w-full aspect-video"
+                    frameBorder={0}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                  ></iframe>
+                )}
                 {porto.horizontalImg && (
                   <img
                     src={porto.horizontalImg}
                     alt="portfolio"
-                    className="w-full object-cover"
+                    className="w-full object-cover cursor-pointer"
+                    onClick={() => setData({ portfolio: porto.horizontalImg })}
                   />
                 )}
                 <div
@@ -194,7 +215,8 @@ const Sections: React.FC<Props> = ({ targetPortfolioId }) => {
                       key={index}
                       src={photo}
                       alt="portfolio"
-                      className="w-full object-cover h-full"
+                      className="w-full object-cover h-full cursor-pointer"
+                      onClick={() => setData({ portfolio: photo })}
                     />
                   ))}
                 </div>
