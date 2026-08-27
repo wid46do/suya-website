@@ -4,6 +4,7 @@ import Hero from "../Hero";
 import Title from "../Title";
 import About from "../About";
 import Services from "../Services";
+import YtBackground from "./YtBackground";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 
@@ -47,14 +48,7 @@ const Jumbotron = () => {
       </div> */}
       <div className="h-screen w-full bg-cover bg-center bg-fixed">
         <div className="relative h-screen w-full overflow-hidden">
-          <iframe
-            className="pointer-events-none absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2"
-            src="https://www.youtube.com/embed/yyQO2T2dIQI?autoplay=1&mute=1&loop=1&playlist=yyQO2T2dIQI&controls=0&playsinline=1&rel=0&cc_load_policy=0"
-            title="Background Video"
-            frameBorder={0}
-            allow="autoplay; fullscreen"
-            allowFullScreen
-          />
+          <YtBackground videoId="yyQO2T2dIQI" />
 
           {/* Overlay */}
           <div className="absolute inset-0 bg-black/35" />
