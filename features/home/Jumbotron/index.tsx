@@ -10,7 +10,7 @@ import Link from "next/link";
 
 const Jumbotron = () => {
   const pathName = usePathname();
-  const locale = pathName?.split("/")[1] || "en";
+  const locale = pathName?.split("/")[1] || "en";    
 
   return (
     <>
